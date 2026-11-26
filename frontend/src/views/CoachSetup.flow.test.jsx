@@ -162,12 +162,20 @@ describe('CoachSetup — "use my self-hosted openGym"', () => {
 })
 
 describe('CoachSetup — bringing your own key', () => {
-  it('offers every provider the shared table lists, as a big card or a chip, Anthropic picked', async () => {
+  it('offers every provider the shared table lists, as a big card or a chip, AI/ML API picked on a first setup', async () => {
     await mount(); await openByok()
     const shown = [...all('.cs-card-t').map(c => c.textContent), ...all('.chip').map(c => c.textContent)]
     for (const p of Object.values(HTTP_PROVIDERS)) expect(shown).toContain(p.label)
     expect(shown).toContain('On my network')
+    expect(chip('AI/ML API').classList.contains('on')).toBe(true)
+  })
+
+  it('a phone that already has a provider keeps it: opening the setup again changes nothing', async () => {
+    mocks.coachLocal = { mode: 'byok', provider: 'anthropic', model: 'claude-opus-5', baseUrl: null }
+    await mount(); await openByok()
     expect(chip('Anthropic API').classList.contains('on')).toBe(true)
+    expect(chip('AI/ML API').classList.contains('on')).toBe(false)
+    expect(mocks.setCoachLocal).not.toHaveBeenCalled()
   })
 
   it('a pasted key of another provider switches to it and says so', async () => {
@@ -201,7 +209,7 @@ describe('CoachSetup — bringing your own key', () => {
     const section = all('.sect').find(s => s.querySelector('.sect-t')?.textContent === 'What leaves this phone')
     expect([...section.querySelectorAll('.lrow-t')].map(t => t.textContent))
       .toEqual(DATA_CATEGORIES.map(k => CATEGORY_TEXT[k]()[0]))
-    expect(host.textContent).toContain('Each request goes straight to api.anthropic.com with your key')
+    expect(host.textContent).toContain('Each request goes straight to api.aimlapi.com with your key')
   })
 
   it('shows an endpoint field only for the OpenAI-compatible provider', async () => {
@@ -229,7 +237,7 @@ describe('CoachSetup — bringing your own key', () => {
     await mount(); await settle(); await openByok()
     expect(field('password').getAttribute('placeholder')).toContain('(saved)')
     await click(btn('Test it')); await settle()
-    expect(localModels).toHaveBeenCalledWith({ provider: 'anthropic', baseUrl: null }, 'sk-saved')
+    expect(localModels).toHaveBeenCalledWith({ provider: 'aimlapi', baseUrl: null }, 'sk-saved')
   })
 
   it('a typed key wins over the saved one and is never read back out of storage', async () => {
@@ -237,7 +245,7 @@ describe('CoachSetup — bringing your own key', () => {
     await mount(); await settle(); await openByok()
     typeIn(field('password'), '  sk-typed  ')
     await click(btn('Test it')); await settle()
-    expect(localModels).toHaveBeenCalledWith({ provider: 'anthropic', baseUrl: null }, 'sk-typed')
+    expect(localModels).toHaveBeenCalledWith({ provider: 'aimlapi', baseUrl: null }, 'sk-typed')
   })
 
   it('the OpenAI-compatible endpoint needs no key at all', async () => {
@@ -290,15 +298,15 @@ describe('CoachSetup — listing the models', () => {
   }
 
   it('walks the three steps, lists what the endpoint serves and pre-picks the default', async () => {
-    vi.mocked(localModels).mockResolvedValue({ ok: true, models: ['claude-opus-5', 'claude-haiku-4'] })
+    vi.mocked(localModels).mockResolvedValue({ ok: true, models: [HTTP_PROVIDERS.aimlapi.defaultModel, 'openai/gpt-5.4-mini'] })
     await withKey()
     await click(btn('Test it')); await settle()
 
     expect(all('.card .small').map(s => s.textContent))
       .toEqual(['Loading the exercise catalogue…', 'Checking the endpoint…', 'Ready'])
     const select = host.querySelector('select')
-    expect([...select.options].map(o => o.value)).toEqual(['', 'claude-opus-5', 'claude-haiku-4'])
-    expect(select.value).toBe('claude-opus-5')
+    expect([...select.options].map(o => o.value)).toEqual(['', HTTP_PROVIDERS.aimlapi.defaultModel, 'openai/gpt-5.4-mini'])
+    expect(select.value).toBe(HTTP_PROVIDERS.aimlapi.defaultModel)
     expect(btn('Save and use the Coach')).toBeTruthy()
     expect(btn('Test it')).toBeTruthy()                 // still there, to re-list
   })
@@ -308,7 +316,7 @@ describe('CoachSetup — listing the models', () => {
     await withKey()
     await click(btn('Test it')); await settle()
     expect(host.querySelector('select').value).toBe('')
-    expect(host.querySelector('select option').textContent).toBe('(claude-opus-5)')
+    expect(host.querySelector('select option').textContent).toBe(`(${HTTP_PROVIDERS.aimlapi.defaultModel})`)
   })
 
   it('an endpoint that will not answer clears the progress and says why', async () => {
@@ -364,9 +372,9 @@ describe('CoachSetup — saving', () => {
   }
 
   it('writes the mode, the provider and the chosen model, then stores the key and leaves', async () => {
-    await listed(null, ['claude-opus-5'])
+    await listed(null, [HTTP_PROVIDERS.aimlapi.defaultModel])
     await click(btn('Save and use the Coach')); await settle()
-    expect(mocks.setCoachLocal).toHaveBeenCalledWith({ mode: 'byok', provider: 'anthropic', model: 'claude-opus-5', baseUrl: null })
+    expect(mocks.setCoachLocal).toHaveBeenCalledWith({ mode: 'byok', provider: 'aimlapi', model: HTTP_PROVIDERS.aimlapi.defaultModel, baseUrl: null })
     expect(setApiKey).toHaveBeenCalledWith('sk-1')
     expect(mocks.toast).toHaveBeenCalledWith('The Coach is on')
     expect(mocks.nav).toHaveBeenCalledWith('/coach')
@@ -436,7 +444,7 @@ describe('CoachSetup — saving', () => {
 
   // Issue #42: both of these used to leave the button greyed out for ever with no explanation.
   it('a settings write that fails says so, keeps you here and never stores the key', async () => {
-    await listed(null, ['claude-opus-5'])
+    await listed(null, [HTTP_PROVIDERS.aimlapi.defaultModel])
     mocks.setCoachLocal.mockRejectedValueOnce(new Error('could not write the settings file'))
     await click(btn('Save and use the Coach')); await settle()
     expect(mocks.toast).toHaveBeenCalledWith('could not write the settings file')
@@ -446,7 +454,7 @@ describe('CoachSetup — saving', () => {
   })
 
   it('a secure-store write that fails says so — but the mode is already on, by design', async () => {
-    await listed(null, ['claude-opus-5'])
+    await listed(null, [HTTP_PROVIDERS.aimlapi.defaultModel])
     vi.mocked(setApiKey).mockRejectedValueOnce(new Error('secure storage timed out'))
     await click(btn('Save and use the Coach')); await settle()
     expect(mocks.setCoachLocal).toHaveBeenCalledWith(expect.objectContaining({ mode: 'byok' }))

@@ -48,6 +48,8 @@ const CARDS = [
   { id: 'gemini', provider: 'gemini', icon: 'key', tint: 'var(--blue)', line: () => t('Gemini, with a free tier to start') },
   { id: 'local', provider: 'compatible', icon: 'house', tint: 'var(--teal)', title: () => t('On my network'), line: () => t('Ollama or LM Studio at home, nothing leaves your Wi-Fi') }
 ]
+// What a phone with nothing set up yet starts on.
+const FIRST_PROVIDER = 'aimlapi'
 const TIER = { free: () => t('free'), low: () => '$', mid: () => '$$', high: () => '$$$' }
 const tierOf = (m, prices) => { const k = priceTier(m, prices && prices[m]); return k ? TIER[k]() : '' }
 
@@ -65,7 +67,8 @@ export default function CoachSetup() {
   const openSheet = useUI(s => s.openSheet)
 
   const [choice, setChoice] = useState(null)              // 'server' | 'byok' | null
-  const [provider, setProvider] = useState(coachLocal?.provider || 'anthropic')
+  // A phone that already has a provider keeps it; a first setup starts on AI/ML API.
+  const [provider, setProvider] = useState(coachLocal?.provider || FIRST_PROVIDER)
   const [baseUrl, setBaseUrl] = useState(coachLocal?.baseUrl || '')
   const [model, setModel] = useState(coachLocal?.model || '')
   const [key, setKey] = useState('')
@@ -73,7 +76,7 @@ export default function CoachSetup() {
   const [models, setModels] = useState(null)
   const [prices, setPrices] = useState(null)
   const cardFor = id => (id === 'compatible' ? 'local' : CARDS.some(c => c.id === id) ? id : null)
-  const [card, setCard] = useState(cardFor(coachLocal?.provider || 'anthropic'))
+  const [card, setCard] = useState(cardFor(coachLocal?.provider || FIRST_PROVIDER))
   const [found, setFound] = useState(null)               // local discovery: null idle, [] none, [...]
   const [orSession, setOrSession] = useState(null)       // a running OpenRouter sign-in, for the paste fallback
   const [orCode, setOrCode] = useState('')

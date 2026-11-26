@@ -5655,6 +5655,7 @@ export default {
   "Ollama or LM Studio at home, nothing leaves your Wi-Fi": "Ollama vagy LM Studio otthon, semmi sem hagyja el a Wi-Fit",
   "On my network": "A hálózatomon",
   "One sign-in for Claude, GPT, Gemini and more": "Egy belépés Claude-hoz, GPT-hez, Geminihez és máshoz",
+  "One key for Claude, GPT, Gemini, DeepSeek and more": "Egy kulcs Claude-hoz, GPT-hez, Geminihez, DeepSeekhez és máshoz",
   "OpenRouter makes a key just for this phone, billed to your OpenRouter credits. You can revoke it there any time.": "Az OpenRouter csak ennek a telefonnak készít kulcsot, az OpenRouter-egyenlegedre terhelve. Ott bármikor visszavonhatod.",
   "Or paste a key": "Vagy illessz be egy kulcsot",
   "Paste a code instead": "Inkább kód beillesztése",

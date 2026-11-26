@@ -5707,6 +5707,7 @@ export default {
   "Ollama or LM Studio at home, nothing leaves your Wi-Fi": "Ollama أو LM Studio في المنزل، لا شيء يغادر شبكة Wi-Fi",
   "On my network": "على شبكتي",
   "One sign-in for Claude, GPT, Gemini and more": "تسجيل دخول واحد لـ Claude وGPT وGemini وغيرها",
+  "One key for Claude, GPT, Gemini, DeepSeek and more": "مفتاح واحد لـ Claude وGPT وGemini وDeepSeek وغيرها",
   "OpenRouter makes a key just for this phone, billed to your OpenRouter credits. You can revoke it there any time.": "ينشئ OpenRouter مفتاحًا لهذا الهاتف فقط، يُخصم من رصيدك في OpenRouter. يمكنك إلغاؤه هناك في أي وقت.",
   "Or paste a key": "أو الصق مفتاحًا",
   "Paste a code instead": "الصق رمزًا بدلًا من ذلك",

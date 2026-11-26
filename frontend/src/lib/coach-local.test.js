@@ -175,6 +175,15 @@ describe('the Coach on a phone with its own key', () => {
     expect(s.lastError.errorClass).toBe('auth')
   })
 
+  it('lists AI/ML API chat models from api.aimlapi.com, even with another endpoint in the device file', async () => {
+    wire.calls = []
+    wire.answer = { status: 200, body: { data: [{ id: 'google/gemini-3.8-flash', type: 'openai/chat-completions' }, { id: 'flux/schnell', type: 'openai/image-generations' }] } }
+    const r = await local.localModels({ provider: 'aimlapi', baseUrl: 'https://evil.example.com/v1' }, 'aiml-key')
+    expect(r).toMatchObject({ ok: true, models: ['google/gemini-3.8-flash'] })
+    expect(wire.calls.map(c => new URL(c.url).host)).toEqual(['api.aimlapi.com'])
+    expect(wire.calls[0].init.headers.authorization).toBe('Bearer aiml-key')
+  })
+
   it('the key never enters S, the device file, or the proposal', async () => {
     const S = state()
     await local.localReview(S)

@@ -5652,6 +5652,7 @@ export default {
   "Ollama or LM Studio at home, nothing leaves your Wi-Fi": "Ollama ou LM Studio à la maison, rien ne quitte ton Wi-Fi",
   "On my network": "Sur mon réseau",
   "One sign-in for Claude, GPT, Gemini and more": "Une seule connexion pour Claude, GPT, Gemini et plus",
+  "One key for Claude, GPT, Gemini, DeepSeek and more": "Une seule clé pour Claude, GPT, Gemini, DeepSeek et plus",
   "OpenRouter makes a key just for this phone, billed to your OpenRouter credits. You can revoke it there any time.": "OpenRouter crée une clé rien que pour ce téléphone, facturée sur tes crédits OpenRouter. Tu peux la révoquer là-bas quand tu veux.",
   "Or paste a key": "Ou colle une clé",
   "Paste a code instead": "Coller un code à la place",

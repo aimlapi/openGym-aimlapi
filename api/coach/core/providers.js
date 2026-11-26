@@ -65,6 +65,18 @@ export const HTTP_PROVIDERS = Object.freeze({
     signIn: 'pkce',
     web: true
   }),
+  // AI/ML API: one key for Claude, GPT, Gemini, DeepSeek and the rest, over Chat Completions.
+  // The endpoint is fixed (core/adapters/aimlapi.js refuses any other host and any redirect),
+  // so the key only ever goes to api.aimlapi.com.
+  aimlapi: Object.freeze({
+    label: 'AI/ML API', runtime: 'HTTPS', http: true,
+    apiKeyEnv: 'AIMLAPI_API_KEY', oauthEnv: null,
+    defaultBase: 'https://api.aimlapi.com/v1',
+    // Cheap, streams and does structured output, which is what a Coach job asks for.
+    defaultModel: 'google/gemini-3.8-flash',
+    keyPlaceholder: '…',
+    keyUrl: 'https://aimlapi.com/app/keys'
+  }),
   // Ollama, LM Studio, vLLM, OpenRouter, a corporate gateway: anything that serves the
   // Chat Completions shape. The base URL is the whole configuration; a key is optional
   // because a model on your own LAN usually has none.

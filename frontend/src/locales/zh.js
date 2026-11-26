@@ -5652,6 +5652,7 @@ export default {
   "Ollama or LM Studio at home, nothing leaves your Wi-Fi": "家里的 Ollama 或 LM Studio，数据不出你的 Wi-Fi",
   "On my network": "在我的网络中",
   "One sign-in for Claude, GPT, Gemini and more": "一次登录，用上 Claude、GPT、Gemini 等",
+  "One key for Claude, GPT, Gemini, DeepSeek and more": "一个密钥，用上 Claude、GPT、Gemini、DeepSeek 等",
   "OpenRouter makes a key just for this phone, billed to your OpenRouter credits. You can revoke it there any time.": "OpenRouter 只为这台手机生成一个密钥，从你的 OpenRouter 余额扣费。你随时可以在那里撤销。",
   "Or paste a key": "或粘贴密钥",
   "Paste a code instead": "改为粘贴代码",

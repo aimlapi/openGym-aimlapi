@@ -5648,6 +5648,7 @@ export default {
   "Ollama or LM Studio at home, nothing leaves your Wi-Fi": "Ollama ar LM Studio namie, niekas neišeina už tavo Wi-Fi",
   "On my network": "Mano tinkle",
   "One sign-in for Claude, GPT, Gemini and more": "Vienas prisijungimas Claude, GPT, Gemini ir kitiems",
+  "One key for Claude, GPT, Gemini, DeepSeek and more": "Vienas raktas Claude, GPT, Gemini, DeepSeek ir kitiems",
   "OpenRouter makes a key just for this phone, billed to your OpenRouter credits. You can revoke it there any time.": "OpenRouter sukuria raktą tik šiam telefonui, apmokamą iš tavo OpenRouter kreditų. Ten gali bet kada jį atšaukti.",
   "Or paste a key": "Arba įklijuok raktą",
   "Paste a code instead": "Įklijuoti kodą",

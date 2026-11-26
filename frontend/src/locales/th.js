@@ -5663,6 +5663,7 @@ export default {
   "Ollama or LM Studio at home, nothing leaves your Wi-Fi": "Ollama หรือ LM Studio ที่บ้าน ไม่มีอะไรออกนอก Wi-Fi",
   "On my network": "ในเครือข่ายของฉัน",
   "One sign-in for Claude, GPT, Gemini and more": "ลงชื่อเข้าครั้งเดียวสำหรับ Claude, GPT, Gemini และอื่น ๆ",
+  "One key for Claude, GPT, Gemini, DeepSeek and more": "คีย์เดียวสำหรับ Claude, GPT, Gemini, DeepSeek และอื่น ๆ",
   "OpenRouter makes a key just for this phone, billed to your OpenRouter credits. You can revoke it there any time.": "OpenRouter สร้างคีย์สำหรับโทรศัพท์นี้โดยเฉพาะ คิดเงินจากเครดิต OpenRouter ของคุณ ยกเลิกได้ที่นั่นทุกเมื่อ",
   "Or paste a key": "หรือวางคีย์",
   "Paste a code instead": "วางรหัสแทน",

@@ -5731,6 +5731,7 @@ export default {
   "Ollama or LM Studio at home, nothing leaves your Wi-Fi": "বাসায় Ollama বা LM Studio, কিছুই আপনার Wi-Fi ছাড়ে না",
   "On my network": "আমার নেটওয়ার্কে",
   "One sign-in for Claude, GPT, Gemini and more": "Claude, GPT, Gemini আর আরও অনেকের জন্য একটাই সাইন-ইন",
+  "One key for Claude, GPT, Gemini, DeepSeek and more": "Claude, GPT, Gemini, DeepSeek আর আরও অনেকের জন্য একটাই কী",
   "OpenRouter makes a key just for this phone, billed to your OpenRouter credits. You can revoke it there any time.": "OpenRouter শুধু এই ফোনের জন্য একটি কী বানায়, খরচ আপনার OpenRouter ক্রেডিট থেকে। সেখানে যেকোনো সময় বাতিল করা যায়।",
   "Or paste a key": "অথবা একটি কী পেস্ট করুন",
   "Paste a code instead": "বদলে একটি কোড পেস্ট করুন",

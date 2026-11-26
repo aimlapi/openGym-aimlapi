@@ -5645,6 +5645,7 @@ export default {
   "Ollama or LM Studio at home, nothing leaves your Wi-Fi": "家裡的 Ollama 或 LM Studio，資料不出你的 Wi-Fi",
   "On my network": "在我的網路中",
   "One sign-in for Claude, GPT, Gemini and more": "一次登入，用上 Claude、GPT、Gemini 等",
+  "One key for Claude, GPT, Gemini, DeepSeek and more": "一把金鑰，用上 Claude、GPT、Gemini、DeepSeek 等",
   "OpenRouter makes a key just for this phone, billed to your OpenRouter credits. You can revoke it there any time.": "OpenRouter 只為這支手機產生一組金鑰，從你的 OpenRouter 餘額扣費。你隨時可以在那裡撤銷。",
   "Or paste a key": "或貼上金鑰",
   "Paste a code instead": "改為貼上代碼",

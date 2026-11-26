@@ -5652,6 +5652,7 @@ export default {
   "Ollama or LM Studio at home, nothing leaves your Wi-Fi": "Evde Ollama ya da LM Studio, hiçbir şey Wi-Fi'ından çıkmaz",
   "On my network": "Ağımda",
   "One sign-in for Claude, GPT, Gemini and more": "Claude, GPT, Gemini ve fazlası için tek giriş",
+  "One key for Claude, GPT, Gemini, DeepSeek and more": "Claude, GPT, Gemini, DeepSeek ve fazlası için tek anahtar",
   "OpenRouter makes a key just for this phone, billed to your OpenRouter credits. You can revoke it there any time.": "OpenRouter yalnızca bu telefon için bir anahtar oluşturur, OpenRouter kredinden ücretlendirilir. İstediğin zaman orada iptal edebilirsin.",
   "Or paste a key": "Ya da bir anahtar yapıştır",
   "Paste a code instead": "Bunun yerine kod yapıştır",

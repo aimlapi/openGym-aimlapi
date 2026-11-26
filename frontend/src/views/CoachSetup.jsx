@@ -38,9 +38,11 @@ const STEPS = () => [t('Loading the exercise catalogue…'), t('Checking the end
 // (coach-local.js). The web app has no such screen: in a browser the Coach always runs on the
 // server, which reaches http:// on its own network (an https page could not call http:// itself).
 // The big cards: the ways most people get going. `local` is the compatible endpoint, found on the
-// network; MiniMax and a hand-typed compatible endpoint stay one tap further, as chips.
+// network; MiniMax and a hand-typed compatible endpoint stay one tap further, as chips. AI/ML API
+// is a card next to OpenRouter: one key for the same families of models.
 const CARDS = [
   { id: 'openrouter', provider: 'openrouter', icon: 'sparkles', tint: 'var(--indigo)', line: () => t('One sign-in for Claude, GPT, Gemini and more') },
+  { id: 'aimlapi', provider: 'aimlapi', icon: 'key', tint: 'var(--purple)', line: () => t('One key for Claude, GPT, Gemini, DeepSeek and more') },
   { id: 'anthropic', provider: 'anthropic', icon: 'key', tint: 'var(--orange)', line: () => t('Claude, with an API key') },
   { id: 'openai', provider: 'openai', icon: 'key', tint: 'var(--green)', line: () => t('GPT, with an API key') },
   { id: 'gemini', provider: 'gemini', icon: 'key', tint: 'var(--blue)', line: () => t('Gemini, with a free tier to start') },

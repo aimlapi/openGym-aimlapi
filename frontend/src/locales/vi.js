@@ -5618,6 +5618,7 @@ export default {
   "Ollama or LM Studio at home, nothing leaves your Wi-Fi": "Ollama hoặc LM Studio ở nhà, không gì rời khỏi Wi-Fi",
   "On my network": "Trong mạng của tôi",
   "One sign-in for Claude, GPT, Gemini and more": "Một lần đăng nhập cho Claude, GPT, Gemini và hơn thế",
+  "One key for Claude, GPT, Gemini, DeepSeek and more": "Một khóa cho Claude, GPT, Gemini, DeepSeek và hơn thế",
   "OpenRouter makes a key just for this phone, billed to your OpenRouter credits. You can revoke it there any time.": "OpenRouter tạo một khóa chỉ cho điện thoại này, tính vào tín dụng OpenRouter của bạn. Bạn có thể thu hồi ở đó bất cứ lúc nào.",
   "Or paste a key": "Hoặc dán khóa",
   "Paste a code instead": "Dán mã thay vào đó",

@@ -5652,6 +5652,7 @@ export default {
   "Ollama or LM Studio at home, nothing leaves your Wi-Fi": "집의 Ollama나 LM Studio, 아무것도 Wi-Fi 밖으로 안 나가요",
   "On my network": "내 네트워크에서",
   "One sign-in for Claude, GPT, Gemini and more": "Claude, GPT, Gemini 등을 한 번에 로그인",
+  "One key for Claude, GPT, Gemini, DeepSeek and more": "Claude, GPT, Gemini, DeepSeek 등을 키 하나로",
   "OpenRouter makes a key just for this phone, billed to your OpenRouter credits. You can revoke it there any time.": "OpenRouter가 이 휴대폰 전용 키를 만들고, 요금은 OpenRouter 크레딧에서 나가요. 언제든 그곳에서 취소할 수 있어요.",
   "Or paste a key": "또는 키 붙여넣기",
   "Paste a code instead": "대신 코드 붙여넣기",

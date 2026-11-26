@@ -185,6 +185,17 @@ describe('CoachSetup — bringing your own key', () => {
     expect(rowTitled('Get a key from OpenRouter')).toBeTruthy()
   })
 
+  it('AI/ML API is a big card with a link to make a key, and its requests go to api.aimlapi.com', async () => {
+    await mount(); await openByok()
+    expect(all('.cs-card-t').map(c => c.textContent)).toContain('AI/ML API')
+    await click(chip('AI/ML API'))
+    const link = rowTitled('Get a key from AI/ML API')
+    expect(link).toBeTruthy()
+    expect(link.textContent).toContain('aimlapi.com')
+    expect(host.textContent).toContain('Each request goes straight to api.aimlapi.com with your key')
+    expect(all('input').some(i => i.getAttribute('placeholder') === 'https://ollama.example.com')).toBe(false)
+  })
+
   it('names every category the payload is built from, in that order, and where it would go', async () => {
     await mount(); await openByok()
     const section = all('.sect').find(s => s.querySelector('.sect-t')?.textContent === 'What leaves this phone')
@@ -359,6 +370,14 @@ describe('CoachSetup — saving', () => {
     expect(setApiKey).toHaveBeenCalledWith('sk-1')
     expect(mocks.toast).toHaveBeenCalledWith('The Coach is on')
     expect(mocks.nav).toHaveBeenCalledWith('/coach')
+  })
+
+  it('saves AI/ML API with its default model and the key in the secure store', async () => {
+    await listed('aimlapi', [HTTP_PROVIDERS.aimlapi.defaultModel, 'openai/gpt-5.4-mini'], { key: 'aiml-key-1' })
+    expect(localModels).toHaveBeenCalledWith({ provider: 'aimlapi', baseUrl: null }, 'aiml-key-1')
+    await click(btn('Save and use the Coach')); await settle()
+    expect(mocks.setCoachLocal).toHaveBeenCalledWith({ mode: 'byok', provider: 'aimlapi', model: HTTP_PROVIDERS.aimlapi.defaultModel, baseUrl: null })
+    expect(setApiKey).toHaveBeenCalledWith('aiml-key-1')
   })
 
   it('normalises the endpoint it saves for a compatible provider, and saves the model you pick', async () => {

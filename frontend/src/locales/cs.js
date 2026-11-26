@@ -5618,6 +5618,7 @@ export default {
   "Ollama or LM Studio at home, nothing leaves your Wi-Fi": "Ollama nebo LM Studio doma, nic neopustí tvou Wi-Fi",
   "On my network": "V mé síti",
   "One sign-in for Claude, GPT, Gemini and more": "Jedno přihlášení pro Claude, GPT, Gemini a další",
+  "One key for Claude, GPT, Gemini, DeepSeek and more": "Jeden klíč pro Claude, GPT, Gemini, DeepSeek a další",
   "OpenRouter makes a key just for this phone, billed to your OpenRouter credits. You can revoke it there any time.": "OpenRouter vytvoří klíč jen pro tenhle telefon, účtovaný z tvých kreditů OpenRouter. Můžeš ho tam kdykoli zrušit.",
   "Or paste a key": "Nebo vlož klíč",
   "Paste a code instead": "Raději vložit kód",
